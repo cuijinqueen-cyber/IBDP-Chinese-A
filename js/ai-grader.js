@@ -129,38 +129,51 @@ window.AIGrader = {
     return "需大幅修改";
   },
 
+  _esc: function (str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  },
+
   renderReport: function (result) {
     if (!result) return "<p class='hint'>尚未生成评价。</p>";
-    const s = result.scores;
+    const esc = this._esc;
+    const s = result.scores || {};
+    const feedback = Array.isArray(result.feedback) ? result.feedback : [];
+    const quotes = Array.isArray(result.quoteHits) ? result.quoteHits : [];
+    const techs = Array.isArray(result.techHits) ? result.techHits : [];
     return (
       "<p><strong>" +
-      result.summary +
+      esc(result.summary) +
       "</strong></p>" +
       "<div class='score-row'>" +
       "<div class='score-pill'><strong>A 理解阐释</strong>" +
-      s.A +
+      esc(s.A) +
       "/10</div>" +
       "<div class='score-pill'><strong>B 分析评价</strong>" +
-      s.B +
+      esc(s.B) +
       "/10</div>" +
       "<div class='score-pill'><strong>C 连贯组织</strong>" +
-      s.C +
+      esc(s.C) +
       "/10</div>" +
       "<div class='score-pill'><strong>D 语言</strong>" +
-      s.D +
+      esc(s.D) +
       "/10</div>" +
       "</div>" +
       "<ul>" +
-      result.feedback
+      feedback
         .map(function (f) {
-          return "<li>" + f + "</li>";
+          return "<li>" + esc(f) + "</li>";
         })
         .join("") +
       "</ul>" +
       "<p class='hint'>命中引文片段：" +
-      (result.quoteHits.join("、") || "无") +
+      esc(quotes.join("、") || "无") +
       "<br/>命中手法术语：" +
-      (result.techHits.join("、") || "无") +
+      esc(techs.join("、") || "无") +
       "</p>"
     );
   }

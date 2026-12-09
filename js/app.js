@@ -754,14 +754,13 @@
       result.total +
       "/40（" +
       result.level +
-      "）。请打开「老师点评端口」进行二次审核。<br/>" +
-      '<a href="/teacher.html" target="_blank" rel="noopener">进入老师点评</a>　' +
-      '<a href="http://localhost:8081/teacher.html" target="_blank" rel="noopener">本机 :8081</a>';
+      "）。请打开「老师点评」进行二次审核。<br/>" +
+      '<a href="/teacher.html" target="_blank" rel="noopener">进入老师点评</a>';
   }
 
-  /* ---------- Teacher link (独立点评页，无需密码) ---------- */
+  /* ---------- Teacher link ---------- */
   function initTeacher() {
-    // 主入口：/teacher.html 与 :8081，无密码
+    // 主入口：/teacher.html（本机 localStorage）
   }
 
   function renderSubList() {}
